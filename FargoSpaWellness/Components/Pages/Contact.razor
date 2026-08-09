@@ -1,0 +1,115 @@
+﻿@page "/contact"
+
+<PageTitle>Contact | Fargo Spa & Wellness</PageTitle>
+
+<div class="page-banner">
+    <p class="section-label">GET IN TOUCH</p>
+    <h1>Contact Us</h1>
+    <p>Have a question? We would love to hear from you.</p>
+</div>
+
+<section class="contact-page">
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <p class="section-label">CONTACT INFORMATION</p>
+
+            <h2>We Are Here for You</h2>
+
+            <p>
+                Contact Fargo Spa & Wellness with questions about
+                services, appointments or spa policies.
+            </p>
+
+            <div class="contact-detail">
+                <strong>Location</strong>
+                <span>Fargo, North Dakota</span>
+            </div>
+
+            <div class="contact-detail">
+                <strong>Phone</strong>
+                <span>(701) 555-0198</span>
+            </div>
+
+            <div class="contact-detail">
+                <strong>Email</strong>
+                <span>info@fargospawellness.com</span>
+            </div>
+
+            <div class="contact-detail">
+                <strong>Hours</strong>
+                <span>Monday - Friday: 9:00 AM - 7:00 PM</span>
+                <span>Saturday: 10:00 AM - 5:00 PM</span>
+            </div>
+
+        </div>
+
+        <div class="contact-form-card">
+
+            <h2>Send a Message</h2>
+
+            <div class="form-group">
+                <label>Name</label>
+                <input class="form-control" @bind="name" />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input class="form-control" type="email" @bind="email" />
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <input class="form-control" @bind="subject" />
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-control"
+                          rows="6"
+                          @bind="message"></textarea>
+            </div>
+
+            @if (sent)
+            {
+                <div class="success-message">
+                    Thank you. Your message has been received.
+                </div>
+            }
+
+            <button class="primary-button full-button"
+                    @onclick="SendMessage">
+                Send Message
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="map-placeholder">
+
+        <div class="map-content">
+            <span>📍</span>
+            <h3>Fargo, North Dakota</h3>
+            <p>Fargo Spa & Wellness Center</p>
+        </div>
+
+    </div>
+
+</section>
+
+@code
+{
+    private string name = "";
+    private string email = "";
+    private string subject = "";
+    private string message = "";
+    private bool sent;
+
+    private void SendMessage()
+    {
+        sent = true;
+    }
+}

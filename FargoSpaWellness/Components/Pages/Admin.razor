@@ -1,0 +1,108 @@
+﻿@page "/admin"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Admin Dashboard | Fargo Spa & Wellness</PageTitle>
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+            <p class="section-label">ADMINISTRATION</p>
+            <h1>Dashboard</h1>
+            <p>Manage services and customer appointments.</p>
+        </div>
+
+        <a href="/" class="secondary-button">View Website</a>
+
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <span>Total Services</span>
+            <strong>@App.Services.Count</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Appointments</span>
+            <strong>@App.Appointments.Count</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Confirmed</span>
+            <strong>@App.Appointments.Count(x => x.Status == "Confirmed")</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Reviews</span>
+            <strong>@App.Reviews.Count</strong>
+        </div>
+
+    </div>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+
+            <div class="admin-card-header">
+                <h2>Appointments</h2>
+                <span>@App.Appointments.Count</span>
+            </div>
+
+            @if (App.Appointments.Count == 0)
+            {
+                <p class="empty-admin">No appointments have been booked.</p>
+            }
+            else
+            {
+                @foreach (var appointment in App.Appointments)
+                {
+                    <div class="admin-appointment">
+
+                        <div>
+                            <strong>@appointment.CustomerName</strong>
+                            <span>@appointment.Service</span>
+                            <span>
+                                @appointment.Date.ToString("MMM d, yyyy")
+                                @appointment.Time?.ToString("h:mm tt")
+                            </span>
+                        </div>
+
+                        <span class="status-badge">@appointment.Status</span>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-card-header">
+                <h2>Services</h2>
+                <span>@App.Services.Count</span>
+            </div>
+
+            @foreach (var service in App.Services)
+            {
+                <div class="admin-service">
+
+                    <div>
+                        <strong>@service.Name</strong>
+                        <span>$@service.Price</span>
+                    </div>
+
+                    <button class="delete-button"
+                            @onclick="() => App.DeleteService(service.Id)">
+                        Remove
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

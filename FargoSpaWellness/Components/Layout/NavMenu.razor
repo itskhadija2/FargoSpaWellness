@@ -1,0 +1,57 @@
+﻿@using static Microsoft.AspNetCore.Components.Web.RenderMode 
+@rendermode InteractiveServer
+
+<div class="spa-navbar">
+
+    <a class="spa-logo" href="/">
+        <span class="logo-main">FARGO</span>
+        <span class="logo-sub">SPA & WELLNESS</span>
+    </a>
+
+    <button class="mobile-menu-button" @onclick="ToggleMenu">
+        ☰
+    </button>
+
+    <nav class="spa-nav @(menuOpen ? "nav-open" : "")">
+
+        <a href="/" @onclick="CloseMenu">
+            Home
+        </a>
+
+        <a href="/services" @onclick="CloseMenu">
+            Services
+        </a>
+
+        <a href="/booking" @onclick="CloseMenu">
+            Book Appointment
+        </a>
+
+        <a href="/testimonials" @onclick="CloseMenu">
+            Testimonials
+        </a>
+
+        <a href="/contact" @onclick="CloseMenu">
+            Contact
+        </a>
+
+        <a href="/login" class="nav-login" @onclick="CloseMenu">
+            Login
+        </a>
+
+    </nav>
+
+</div>
+
+@code {
+    private bool menuOpen = false;
+
+    private void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+    }
+
+    private void CloseMenu()
+    {
+        menuOpen = false;
+    }
+}

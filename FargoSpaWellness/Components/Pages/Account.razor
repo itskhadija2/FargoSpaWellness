@@ -1,0 +1,95 @@
+﻿@page "/account"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>My Account | Fargo Spa & Wellness</PageTitle>
+
+<div class="page-banner">
+    <p class="section-label">MY ACCOUNT</p>
+    <h1>My Appointments</h1>
+    <p>View and manage your upcoming spa appointments.</p>
+</div>
+
+<section class="account-page">
+
+    <div class="account-header">
+
+        <div>
+            <p class="section-label">ACCOUNT</p>
+            <h2>
+                @(string.IsNullOrWhiteSpace(App.CurrentUser)
+                    ? "Guest Customer"
+                    : App.CurrentUser)
+            </h2>
+        </div>
+
+        <a href="/booking" class="primary-button">
+            Book New Appointment
+        </a>
+
+    </div>
+
+    @if (App.Appointments.Count == 0)
+    {
+        <div class="empty-state">
+
+            <div class="empty-icon">♡</div>
+
+            <h2>No Appointments Yet</h2>
+
+            <p>
+                You don't have any appointments yet.
+                Book your first treatment today.
+            </p>
+
+            <a href="/booking" class="primary-button">
+                Book an Appointment
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="appointment-list">
+
+            @foreach (var appointment in App.Appointments)
+            {
+                <div class="appointment-card">
+
+                    <div class="appointment-date">
+                        <span>@appointment.Date.ToString("MMM")</span>
+                        <strong>@appointment.Date.Day</strong>
+                    </div>
+
+                    <div class="appointment-info">
+
+                        <h3>@appointment.Service</h3>
+
+                        <p>
+                            @appointment.Date.ToString("MMMM d, yyyy")
+                            at
+                            @appointment.Time?.ToString("h:mm tt")
+                        </p>
+
+                        <p>@appointment.CustomerName</p>
+
+                    </div>
+
+                    <div class="appointment-status @(appointment.Status == "Cancelled" ? "cancelled" : "")">
+                        @appointment.Status
+                    </div>
+
+                    @if (appointment.Status != "Cancelled")
+                    {
+                        <button class="cancel-button"
+                                @onclick="() => App.CancelAppointment(appointment.Id)">
+                            Cancel
+                        </button>
+                    }
+
+                </div>
+            }
+
+        </div>
+    }
+
+</section>

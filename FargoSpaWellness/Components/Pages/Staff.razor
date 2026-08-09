@@ -1,0 +1,52 @@
+﻿@page "/staff"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Staff Schedule | Fargo Spa & Wellness</PageTitle>
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+            <p class="section-label">STAFF</p>
+            <h1>Therapist Schedule</h1>
+            <p>View assigned customer appointments.</p>
+        </div>
+
+    </div>
+
+    <div class="schedule-card">
+
+        @if (App.Appointments.Count == 0)
+        {
+            <div class="empty-state">
+                <h2>No Scheduled Appointments</h2>
+                <p>There are currently no customer appointments.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var appointment in App.Appointments)
+            {
+                <div class="schedule-row">
+
+                    <div class="schedule-time">
+                        <strong>@appointment.Time?.ToString("h:mm tt")</strong>
+                        <span>@appointment.Date.ToString("MMM d")</span>
+                    </div>
+
+                    <div class="schedule-customer">
+                        <strong>@appointment.CustomerName</strong>
+                        <span>@appointment.Service</span>
+                        <span>@appointment.Phone</span>
+                    </div>
+
+                    <span class="status-badge">@appointment.Status</span>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>

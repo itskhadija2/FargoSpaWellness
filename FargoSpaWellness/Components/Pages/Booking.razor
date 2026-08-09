@@ -1,0 +1,359 @@
+﻿@page "/booking"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Book an Appointment | Fargo Spa & Wellness</PageTitle>
+
+<div class="page-banner">
+    <p class="section-label">FARGO SPA & WELLNESS</p>
+    <h1>Book an Appointment</h1>
+    <p>Choose your service, date and time.</p>
+</div>
+
+<section class="booking-page">
+
+    @if (confirmed)
+    {
+        <div class="confirmation-card">
+
+            <div class="confirmation-icon">✓</div>
+
+            <p class="section-label">CONFIRMED</p>
+
+            <h2>Your Appointment is Booked</h2>
+
+            <p>
+                Thank you, @firstName. Your appointment has been
+                added to your account.
+            </p>
+
+            <div class="confirmation-details">
+
+                <div>
+                    <span>Service</span>
+                    <strong>@selectedService</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong>@appointmentDate.ToString("MMMM d, yyyy")</strong>
+                </div>
+
+                <div>
+                    <span>Time</span>
+                    <strong>@selectedTime?.ToString("h:mm tt")</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong>Confirmed</strong>
+                </div>
+
+            </div>
+
+            <div class="confirmation-actions">
+                <a href="/account" class="primary-button">View My Appointments</a>
+                <a href="/" class="secondary-button">Return Home</a>
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="booking-layout">
+
+            <div class="booking-form-card">
+
+                <div class="booking-step">
+
+                    <div class="step-number">1</div>
+
+                    <div class="step-content">
+
+                        <h3>Select a Service</h3>
+
+                        <select class="form-control" @bind="selectedService">
+
+                            <option value="">Select a service</option>
+
+                            @foreach (var service in App.Services)
+                            {
+                                <option value="@service.Name">
+                                    @service.Name - $@service.Price
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="booking-divider"></div>
+
+                <div class="booking-step">
+
+                    <div class="step-number">2</div>
+
+                    <div class="step-content">
+
+                        <h3>Choose a Date</h3>
+
+                        <input type="date"
+                               class="form-control"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               @bind="appointmentDate" />
+
+                    </div>
+
+                </div>
+
+                <div class="booking-divider"></div>
+
+                <div class="booking-step">
+
+                    <div class="step-number">3</div>
+
+                    <div class="step-content">
+
+                        <h3>Choose a Time</h3>
+
+                        <div class="time-options">
+
+                            @foreach (var time in times)
+                            {
+                                <button type="button"
+                                        class="time-button @(selectedTime == time ? "selected-time" : "")"
+                                        @onclick="() => selectedTime = time">
+                                    @time.ToString("h:mm tt")
+                                </button>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="booking-divider"></div>
+
+                <div class="booking-step">
+
+                    <div class="step-number">4</div>
+
+                    <div class="step-content">
+
+                        <h3>Your Information</h3>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input class="form-control" @bind="firstName" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input class="form-control" @bind="lastName" />
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" @bind="email" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input class="form-control" @bind="phone" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Additional Notes</label>
+                            <textarea class="form-control"
+                                      rows="4"
+                                      @bind="notes"></textarea>
+                        </div>
+
+                        <div class="booking-policy-notice">
+
+                            <strong>Before your appointment</strong>
+
+                            <p>
+                                Please arrive 10 minutes early.
+                                Let staff know about allergies or
+                                health concerns before treatment.
+                            </p>
+
+                        </div>
+
+                        <label class="booking-checkbox">
+
+                            <input type="checkbox" @bind="policyAccepted" />
+
+                            <span>
+                                I understand and agree to the spa policies.
+                            </span>
+
+                        </label>
+
+                        @if (!string.IsNullOrWhiteSpace(errorMessage))
+                        {
+                            <div class="booking-error">
+                                @errorMessage
+                            </div>
+                        }
+
+                        <button class="confirm-booking-button"
+                                @onclick="ConfirmBooking">
+                            Confirm Appointment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <aside class="booking-summary">
+
+                <div class="summary-card">
+
+                    <p class="section-label">YOUR VISIT</p>
+
+                    <h3>Appointment Summary</h3>
+
+                    <div class="summary-line">
+                        <span>Service</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(selectedService)
+                                ? "Not selected"
+                                : selectedService)
+                        </strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Date</span>
+                        <strong>
+                            @appointmentDate.ToString("MMM d, yyyy")
+                        </strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Time</span>
+                        <strong>
+                            @(selectedTime.HasValue
+                                ? selectedTime.Value.ToString("h:mm tt")
+                                : "Not selected")
+                        </strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Status</span>
+                        <strong>Pending</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+    }
+
+</section>
+
+@code
+{
+    private string selectedService = "";
+    private DateTime appointmentDate = DateTime.Today.AddDays(1);
+    private TimeOnly? selectedTime;
+
+    private string firstName = "";
+    private string lastName = "";
+    private string email = "";
+    private string phone = "";
+    private string notes = "";
+
+    private bool policyAccepted;
+    private bool confirmed;
+    private string errorMessage = "";
+
+    private List<TimeOnly> times = new()
+    {
+        new TimeOnly(9, 0),
+        new TimeOnly(10, 30),
+        new TimeOnly(12, 0),
+        new TimeOnly(13, 30),
+        new TimeOnly(15, 0),
+        new TimeOnly(16, 30)
+    };
+
+    private void ConfirmBooking()
+    {
+        errorMessage = "";
+
+        if (string.IsNullOrWhiteSpace(selectedService))
+        {
+            errorMessage = "Please select a service.";
+            return;
+        }
+
+        if (appointmentDate.Date < DateTime.Today)
+        {
+            errorMessage = "Please select a valid appointment date.";
+            return;
+        }
+
+        if (!selectedTime.HasValue)
+        {
+            errorMessage = "Please select a time.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(firstName))
+        {
+            errorMessage = "Please enter your first name.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(lastName))
+        {
+            errorMessage = "Please enter your last name.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            errorMessage = "Please enter your email.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(phone))
+        {
+            errorMessage = "Please enter your phone number.";
+            return;
+        }
+
+        if (!policyAccepted)
+        {
+            errorMessage = "Please accept the spa policies.";
+            return;
+        }
+
+        var appointment = new FargoSpaWellness.Models.Appointment
+        {
+            Service = selectedService,
+            Date = appointmentDate,
+            Time = selectedTime,
+            CustomerName = $"{firstName} {lastName}",
+            Email = email,
+            Phone = phone,
+            Notes = notes,
+            Status = "Confirmed"
+        };
+
+        App.AddAppointment(appointment);
+
+        confirmed = true;
+    }
+}

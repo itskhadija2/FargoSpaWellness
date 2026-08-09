@@ -1,0 +1,116 @@
+﻿@page "/services"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Services | Fargo Spa & Wellness</PageTitle>
+
+<div class="page-banner">
+    <p class="section-label">FARGO SPA & WELLNESS</p>
+    <h1>Our Services</h1>
+    <p>Choose a treatment that fits your wellness needs.</p>
+</div>
+
+<section class="services-page">
+
+    <div class="filter-bar">
+
+        <button class="filter-button @(selectedCategory == "All" ? "active" : "")"
+                @onclick='() => selectedCategory = "All"'>
+            All
+        </button>
+
+        <button class="filter-button @(selectedCategory == "Massage" ? "active" : "")"
+                @onclick='() => selectedCategory = "Massage"'>
+            Massage
+        </button>
+
+        <button class="filter-button @(selectedCategory == "Facial" ? "active" : "")"
+                @onclick='() => selectedCategory = "Facial"'>
+            Facials
+        </button>
+
+        <button class="filter-button @(selectedCategory == "Body" ? "active" : "")"
+                @onclick='() => selectedCategory = "Body"'>
+            Body
+        </button>
+
+        <button class="filter-button @(selectedCategory == "Nails" ? "active" : "")"
+                @onclick='() => selectedCategory = "Nails"'>
+            Nails
+        </button>
+
+        <button class="filter-button @(selectedCategory == "Waxing" ? "active" : "")"
+                @onclick='() => selectedCategory = "Waxing"'>
+            Waxing
+        </button>
+
+    </div>
+
+    <div class="service-grid large">
+
+        @foreach (var service in FilteredServices)
+        {
+            <div class="service-card large-card">
+
+                <div class="service-card-top">
+                    <span class="service-category">@service.Category</span>
+                    <span class="duration">@service.Duration min</span>
+                </div>
+
+                <h2>@service.Name</h2>
+
+                <p>@service.Description</p>
+
+                <div class="service-bottom">
+                    <strong>$@service.Price</strong>
+                    <a href="/booking">Book</a>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<section class="policy-section">
+
+    <div>
+        <p class="section-label">BEFORE YOUR VISIT</p>
+        <h2>Spa Policies</h2>
+    </div>
+
+    <div class="policy-list">
+
+        <div>
+            <strong>Appointments</strong>
+            <p>Please book appointments in advance.</p>
+        </div>
+
+        <div>
+            <strong>Cancellation</strong>
+            <p>Cancellations less than 24 hours before an appointment may receive a cancellation fee.</p>
+        </div>
+
+        <div>
+            <strong>Arrival</strong>
+            <p>Please arrive at least 10 minutes before your appointment.</p>
+        </div>
+
+        <div>
+            <strong>Health Information</strong>
+            <p>Please inform staff about allergies or health concerns before treatment.</p>
+        </div>
+
+    </div>
+
+</section>
+
+@code
+{
+    private string selectedCategory = "All";
+
+    private IEnumerable<FargoSpaWellness.Models.SpaService> FilteredServices =>
+        selectedCategory == "All"
+            ? App.Services
+            : App.Services.Where(x => x.Category == selectedCategory);
+}

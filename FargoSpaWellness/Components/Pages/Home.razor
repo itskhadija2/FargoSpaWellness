@@ -1,0 +1,154 @@
+﻿@page "/"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Fargo Spa & Wellness</PageTitle>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">FARGO, NORTH DAKOTA</p>
+
+        <h1>
+            Relax. Restore.
+            <span>Reconnect.</span>
+        </h1>
+
+        <p class="hero-text">
+            Experience personalized spa and wellness treatments
+            designed to help you slow down, relax and feel your best.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/booking" class="primary-button">Book an Appointment</a>
+            <a href="/services" class="secondary-button">Explore Services</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="intro-section">
+
+    <div class="section-heading">
+        <p class="section-label">WELCOME</p>
+        <h2>Your Time to Relax</h2>
+        <p>
+            Fargo Spa & Wellness provides professional massage,
+            facial, body and beauty treatments in a peaceful
+            and welcoming environment.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">♡</div>
+            <h3>Personalized Care</h3>
+            <p>
+                Every treatment is selected to support your
+                individual wellness goals.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Professional Services</h3>
+            <p>
+                Our services are designed around relaxation,
+                wellness and self care.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">◯</div>
+            <h3>Peaceful Environment</h3>
+            <p>
+                Enjoy a comfortable space where you can
+                disconnect from everyday stress.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="services-preview">
+
+    <div class="section-heading">
+        <p class="section-label">OUR SERVICES</p>
+        <h2>Popular Treatments</h2>
+    </div>
+
+    <div class="service-grid">
+
+        @foreach (var service in App.Services.Take(6))
+        {
+            <div class="service-card">
+
+                <div class="service-category">
+                    @service.Category
+                </div>
+
+                <h3>@service.Name</h3>
+
+                <p>@service.Description</p>
+
+                <div class="service-bottom">
+                    <strong>$@service.Price</strong>
+                    <span>@service.Duration min</span>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="center-button">
+        <a href="/services" class="secondary-button">View All Services</a>
+    </div>
+
+</section>
+
+<section class="testimonial-section">
+
+    <div class="section-heading">
+        <p class="section-label">CLIENT REVIEWS</p>
+        <h2>What Our Clients Say</h2>
+    </div>
+
+    <div class="review-grid">
+
+        @foreach (var review in App.Reviews)
+        {
+            <div class="review-card">
+
+                <div class="stars">
+                    @for (int i = 0; i < review.Rating; i++)
+                    {
+                        <span>★</span>
+                    }
+                </div>
+
+                <p>"@review.Comment"</p>
+
+                <strong>@review.CustomerName</strong>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<section class="cta-section">
+
+    <div>
+        <p class="section-label">READY TO RELAX?</p>
+        <h2>Make Time for Yourself</h2>
+        <p>Schedule your next appointment today.</p>
+    </div>
+
+    <a href="/booking" class="primary-button">Book Now</a>
+
+</section>

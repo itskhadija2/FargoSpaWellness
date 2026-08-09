@@ -1,0 +1,100 @@
+﻿@page "/owner"
+@inject FargoSpaWellness.Services.AppState App
+
+<PageTitle>Business Owner | Fargo Spa & Wellness</PageTitle>
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+            <p class="section-label">BUSINESS OWNER</p>
+            <h1>Business Overview</h1>
+            <p>Monitor spa activity and customer experience.</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <span>Services</span>
+            <strong>@App.Services.Count</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Appointments</span>
+            <strong>@App.Appointments.Count</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Reviews</span>
+            <strong>@App.Reviews.Count</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Average Rating</span>
+            <strong>
+                @(App.Reviews.Count == 0
+                    ? "0"
+                    : App.Reviews.Average(x => x.Rating).ToString("0.0"))
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="owner-grid">
+
+        <div class="admin-card">
+
+            <h2>Customer Experience</h2>
+
+            @foreach (var review in App.Reviews)
+            {
+                <div class="owner-review">
+
+                    <div class="stars">
+                        @for (int i = 0; i < review.Rating; i++)
+                        {
+                            <span>★</span>
+                        }
+                    </div>
+
+                    <p>"@review.Comment"</p>
+
+                    <strong>@review.CustomerName</strong>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="admin-card">
+
+            <h2>Business Information</h2>
+
+            <div class="business-info">
+                <span>Business</span>
+                <strong>Fargo Spa & Wellness</strong>
+            </div>
+
+            <div class="business-info">
+                <span>Location</span>
+                <strong>Fargo, North Dakota</strong>
+            </div>
+
+            <div class="business-info">
+                <span>Services</span>
+                <strong>@App.Services.Count available</strong>
+            </div>
+
+            <div class="business-info">
+                <span>Appointments</span>
+                <strong>@App.Appointments.Count total</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
